@@ -30,6 +30,7 @@ def main():
     ap.add_argument("--n", type=int, default=400)
     ap.add_argument("--runde", type=int, default=2)
     ap.add_argument("--gewicht", type=float, default=20.0)
+    ap.add_argument("--kopf", default="", help="fertigen Sortier-Kopf nutzen (z. B. sort_kopf_ohne_fotos) statt neu zu trainieren")
     a = ap.parse_args()
     db = sqlite3.connect(os.path.join(DATEN, "sort_gold.db"))
     tabellen = [t for (t,) in db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name LIKE 'gold%'")]
@@ -48,8 +49,24 @@ def main():
             Xl.append(Xpool[idx[p]])
             yl.append(KL.index(l))
     Xl, yl = np.stack(Xl).astype(np.float32), np.array(yl)
+    offen = [i for i, p in enumerate(ppool) if p not in gelabelt]
+    if a.kopf:
+        sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+        from sortierer import Kopf
+        P = Kopf(a.kopf).proba(Xpool[offen].astype(np.float32))
+    else:
+        P = None
     train3.RG = ("siglip_mid",)
-    X = {st: train3.lade(st, True)[0][0] for st in ("v2", "p2z")}
+    X = {st: train3.lade(st, True)[0][0] for st in ("v2", "p2z")} if P is None else {}
+    if P is None:
+        P = _trainiert(X, Xl, yl, Xpool, offen, a)
+    ent = -(P * np.log(np.clip(P, 1e-9, 1))).sum(1)
+    reihenfolge = list(np.argsort(-ent))
+    vorh = P.argmax(1)
+    return _auswahl(a, ppool, idx, gelabelt, offen, reihenfolge, vorh)
+
+
+def _trainiert(X, Xl, yl, Xpool, offen, a):
     L = labels()
     tr, va = [r for r in L if r[3] == "train"], [r for r in L if r[3] == "val"]
     Xtr = np.stack([np.asarray(X[st][i], np.float32) for st, i, _, _ in tr])
@@ -60,11 +77,10 @@ def main():
     Xl = sc.transform(Xl)
     modell = trainiere(np.concatenate([Xtr, Xl]), np.r_[ytr, yl],
                        np.r_[np.ones(len(ytr)), np.full(len(yl), a.gewicht)].astype(np.float32), Xva, yva, seeds=2)
-    offen = [i for i, p in enumerate(ppool) if p not in gelabelt]
-    P = modell(sc.transform(Xpool[offen].astype(np.float32)))
-    ent = -(P * np.log(np.clip(P, 1e-9, 1))).sum(1)
-    reihenfolge = list(np.argsort(-ent))
-    vorh = P.argmax(1)
+    return modell(sc.transform(Xpool[offen].astype(np.float32)))
+
+
+def _auswahl(a, ppool, idx, gelabelt, offen, reihenfolge, vorh):
     rng = np.random.default_rng(a.runde)
     n_uns = int(a.n * 0.75)
     kandidaten = [offen[j] for j in reihenfolge[: n_uns * 3]]

@@ -98,7 +98,8 @@ def main():
     rep = [v[0] for v in gruppen]
     y1 = np.array([collections.Counter(y1_post[v]).most_common(1)[0][0] for v in gruppen])
     db = sqlite3.connect(os.path.join(DATEN, "sort_gold.db"))
-    r2 = db.execute("SELECT path, label FROM gold2 ORDER BY path").fetchall()
+    tabellen = [t for (t,) in db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name LIKE 'gold%' AND name != 'gold'")]
+    r2 = sorted({p: l for t in tabellen for p, l in db.execute(f"SELECT path, label FROM {t}")}.items())   # alle Trainingsrunden
     zo = np.load(os.path.join(DATEN, "ordner_sorted.npz"))
     oidx = {str(p): i for i, p in enumerate(zo["pfade"])}
     r2 = [(p, l) for p, l in r2 if p in oidx]
