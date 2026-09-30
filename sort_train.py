@@ -37,11 +37,12 @@ def eigene_labels():
     zo = os.path.join(DATEN, "ordner_sorted.npz")
     if os.path.exists(zo):
         z = np.load(zo)
+        Xo = z["X"]                    # einmal laden — jeder z["X"]-Zugriff liest sonst das ganze Array neu
         idx = {str(p): i for i, p in enumerate(z["pfade"])}
         for (t,) in db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name LIKE 'gold%' AND name != 'gold'"):
             for p, l in db.execute(f"SELECT path, label FROM {t}"):
                 if p in idx and p not in out:
-                    out[p] = (l, z["X"][idx[p]])
+                    out[p] = (l, Xo[idx[p]])
     fdb = os.path.join(PROJEKT, "features.db")
     if os.path.exists(fdb):
         c = sqlite3.connect(f"file:{fdb}?mode=ro", uri=True)

@@ -2,7 +2,7 @@ r"""sort_kalibrieren.py — choose the production sorter's decision rule on the 
 
 Input: the cross-validated probabilities of sort_basis.py (daten/sort_basis_P_<variante>.npy, gold round 1, one vote
 per distinct image). Rule: nsfw if P(nsfw) >= t2, sketchy if P(sketchy)+P(nsfw) >= t1, else sfw; review if the
-probability of the chosen level is below review_conf. Grid search; for each review share (0/10/20/30 %) the setting
+model's highest probability is below review_conf. Grid search; for each review share (0/10/20/30 %) the setting
 with the best agreement among those with at most --harmlos "too harmless" (reviewed images count as correct).
 The chosen default (--review-anteil) is written to daten/sort_kalibrierung.json (t1, t2, review_conf, variante).
 
@@ -24,8 +24,8 @@ KALIB = os.path.join(DATEN, "sort_kalibrierung.json")
 
 def auswerten(P, y, t1, t2, conf):
     k = np.where(P[:, 2] >= t2, 2, np.where(P[:, 1] + P[:, 2] >= t1, 1, 0))
-    sicher = np.where(k == 2, P[:, 2], np.where(k == 1, P[:, 1], P[:, 0]))
-    rev = sicher < conf
+    rev = P.max(1) < conf          # Sicherheit wie in sortierer.entscheide
+
     pr = np.where(rev, y, k)
     return float(np.mean(pr == y)), float(np.mean(pr < y)), float(np.mean(pr > y)), float(np.mean(rev))
 
@@ -40,8 +40,8 @@ def main():
     cv = np.load(os.path.join(DATEN, "sort_gold_cv2.npz"))
     y = cv["y"]
     assert len(y) == len(P)
-    raster = [(t1, t2, c) for t1 in np.linspace(0.1, 0.8, 15) for t2 in np.linspace(0.05, 0.7, 14)
-              for c in np.linspace(0.3, 0.95, 27)]
+    raster = [(t1, t2, c) for t1 in np.geomspace(0.03, 0.8, 18) for t2 in np.geomspace(0.01, 0.7, 18)
+              for c in np.r_[0.0, np.linspace(0.4, 0.98, 30)]]
     werte = [(t1, t2, c) + auswerten(P, y, t1, t2, c) for t1, t2, c in raster]
     beste = {}
     print(f"{a.variante}: {len(y)} Gold-Bilder; höchstens {a.harmlos:.1%} zu harmlos\n")

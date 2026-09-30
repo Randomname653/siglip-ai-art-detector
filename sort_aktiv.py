@@ -40,7 +40,7 @@ def main():
     Xpool, ppool = z["X"], [str(p) for p in z["pfade"]]
     idx = {p: i for i, p in enumerate(ppool)}
     g = np.load(os.path.join(DATEN, "sort_gold_merkmale.npz"))
-    Xl = [g["X"][i] for i in range(len(g["pfade"]))]
+    Xl = list(g["X"])                  # einmal laden
     yl = [KL.index(str(l)) for l in g["labels"]]
     schon = set(str(p) for p in g["pfade"])
     for p, l in gelabelt.items():
