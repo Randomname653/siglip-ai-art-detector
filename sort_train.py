@@ -39,7 +39,10 @@ def eigene_labels():
         z = np.load(zo)
         Xo = z["X"]                    # einmal laden — jeder z["X"]-Zugriff liest sonst das ganze Array neu
         idx = {str(p): i for i, p in enumerate(z["pfade"])}
+        ohne = set(json.load(open(KALIB, encoding="utf-8")).get("runden_ohne", [])) if os.path.exists(KALIB) else set()
         for (t,) in db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name LIKE 'gold%' AND name != 'gold'"):
+            if t in ohne:
+                continue
             for p, l in db.execute(f"SELECT path, label FROM {t}"):
                 if p in idx and p not in out:
                     out[p] = (l, Xo[idx[p]])

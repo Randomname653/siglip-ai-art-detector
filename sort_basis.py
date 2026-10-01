@@ -71,6 +71,9 @@ def trainiere(Xtr, ytr, wtr, Xva, yva, seeds=3, epochen=20):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gewicht", type=float, default=20.0)
+    ap.add_argument("--suffix", default="", help="Namenszusatz fuer Koepfe und CV-Wahrscheinlichkeiten, z. B. _r3 "
+                                               "(neuer Kopf = neuer Cache-Schluessel in der Produktion)")
+    ap.add_argument("--varianten", default="mit_fotos,ohne_fotos")
     a = ap.parse_args()
     wd = os.path.join(DATEN, "wh_sort")
     liste = json.load(open(os.path.join(wd, "liste.json"), encoding="utf-8"))
@@ -107,6 +110,8 @@ def main():
     y2 = np.array([KL.index(l) for _, l in r2])
     erg = {}
     for variante, maske in (("mit_fotos", np.ones(len(y), bool)), ("ohne_fotos", foto < 0.5)):
+        if variante not in a.varianten.split(","):
+            continue
         print(f"\n===== {variante} =====")
         tr = np.flatnonzero((split == "train") & maske)
         va = np.flatnonzero((split == "val") & maske)
@@ -135,13 +140,13 @@ def main():
             f"{int(r * 100)} %: {u:.1%} / {h:.1%}" for r in ANTEILE for u, h in [mit_review(P, y1, r)]))
         for r in ANTEILE:
             e["review"][str(r)] = dict(zip(("uebereinstimmung", "zu_harmlos"), mit_review(P, y1, r)))
-        np.save(os.path.join(DATEN, f"sort_basis_P_{variante}.npy"), P)
+        np.save(os.path.join(DATEN, f"sort_basis_P_{variante}{a.suffix}.npy"), P)
         # Endmodell fuer die Produktion: alles Wallhaven + beide Runden
         _, gew = trainiere(np.concatenate([Xtr, X2, X1]), np.r_[y[tr], y2, y1_post],
                            np.r_[np.ones(len(tr)), np.full(len(y2) + len(y1_post), a.gewicht)].astype(np.float32),
                            Xva, y[va], seeds=3)
         for k, gw in enumerate(gew):
-            np.savez(os.path.join(DATEN, f"sort_kopf_{variante}_s{k}.npz"), mean=sc.mean_, scale=sc.scale_,
+            np.savez(os.path.join(DATEN, f"sort_kopf_{variante}{a.suffix}_s{k}.npz"), mean=sc.mean_, scale=sc.scale_,
                      w1=gw["0.weight"].astype(np.float16), b1=gw["0.bias"], w2=gw["3.weight"].astype(np.float16),
                      b2=gw["3.bias"], klassen=np.array(KL), rueckgrat="siglip_mid")
         erg[variante] = e

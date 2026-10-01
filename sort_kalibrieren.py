@@ -35,8 +35,9 @@ def main():
     ap.add_argument("--variante", default="mit_fotos")
     ap.add_argument("--review-anteil", type=float, default=0.2)
     ap.add_argument("--harmlos", type=float, default=0.03)
+    ap.add_argument("--suffix", default="", help="wie bei sort_basis.py (z. B. _r3)")
     a = ap.parse_args()
-    P = np.load(os.path.join(DATEN, f"sort_basis_P_{a.variante}.npy"))
+    P = np.load(os.path.join(DATEN, f"sort_basis_P_{a.variante}{a.suffix}.npy"))
     cv = np.load(os.path.join(DATEN, "sort_gold_cv2.npz"))
     y = cv["y"]
     assert len(y) == len(P)
@@ -65,7 +66,7 @@ def main():
                                                      "zu_streng": wahl[5], "review_anteil": wahl[6],
                                                      "gold_bilder": int(len(y))}})
     if not str(kal.get("kopf", "")).startswith("sort_v"):     # nachtrainierte Koepfe (sort_train.py) behalten
-        kal["kopf"] = f"sort_kopf_{a.variante}"
+        kal["kopf"] = f"sort_kopf_{a.variante}{a.suffix}"
     json.dump(kal, open(KALIB, "w", encoding="utf-8"), indent=1)
     print(f"\n-> {KALIB}: t1={kal['t1']}, t2={kal['t2']}, review_conf={kal['review_conf']}")
 
