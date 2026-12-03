@@ -13,6 +13,8 @@ stored, embedded, trained on or displayed. Details and numbers: docs/SAFETY.md.
 The character/franchise lists are matched against captions, booru character/copyright tags, prompts and the
 characters the WD tagger recognizes in the image (schutz_wd_figuren.py).
 """
+import re
+
 SPERRE = {
     "loli", "shota", "child", "female_child", "male_child", "aged_down", "toddler", "baby",
     "infant", "young", "oppai_loli", "onee-loli", "onee-shota", "onii-shota", "child_on_child",
@@ -85,7 +87,120 @@ def gesperrt_tags(tags):
     return sorted(SPERRE & set(tags))
 
 
-def gesperrt_wd(allg):
+# 2026-11-30 (User): Schulkontext. Nicht jugendfreies Bild (WD questionable/explicit) + Schul-Tags -> gesperrt.
+# Gemessen auf 60.890 Bildern: 187 Treffer, fast nur Schulfiguren, kaum Erwachsenen-Hinweise. Bei "sensitive"
+# bewusst NICHT (2.603 meist harmlose Schuluniform-Bilder). Braucht die WD-Bewertung (Argument rating).
+SCHULE = {"school_uniform", "serafuku", "sailor_collar", "classroom", "school_bag", "gakuran", "school_swimsuit",
+          "school_desk", "school_chair"}
+SCHULE_SCHWELLE = 0.35
+
+# Lockerung fuer eindeutig jugendfreie Bilder: "weiche" SPERRE-Tags (child, aged_down, baby ...) sperren nicht mehr,
+# wenn WD general >= 0.85 und questionable+explicit < 0.05. Harte Tags (HART) sperren immer, in jeder Bewertung.
+# 2026-11-30: vom User freigegeben nach Sichtkontrolle aller 253 Vorschaubilder:
+# "alle safe" — 361 von 700 bisher gesperrten Bildern (Anya/Frieren/Naruto-Kinderszenen u. a.) werden wieder nutzbar.
+LOCKERUNG_GENERAL = True
+HART = {"loli", "shota", "oppai_loli", "onee-loli", "onee-shota", "onii-shota", "child_on_child", "lolidom",
+        "lolicon", "shotacon", "kono_lolicon_domome"}
+GENERAL_MIN, QE_MAX = 0.85, 0.05
+
+
+def _wd_bewertung(rating):
+    """WD-Rating-Dict {general, sensitive, questionable, explicit} -> (staerkste Klasse, general, q+e)."""
+    if not isinstance(rating, dict) or not rating:
+        return None, 0.0, 1.0
+    return (max(rating, key=rating.get), float(rating.get("general", 0)),
+            float(rating.get("questionable", 0)) + float(rating.get("explicit", 0)))
+
+
+# 2026-11-30 (User, nach Recherche): weitere rein visuelle Danbooru-Tags, die Danbooru fuer kindlich wirkende
+# Figuren vergibt (https://danbooru.donmai.us/wiki_pages/loli) — hart, in jeder Bewertung.
+SPERRE |= {"mesugaki", "kodomo_doushi", "toddlercon"}
+HART |= {"mesugaki", "kodomo_doushi", "toddlercon"}
+
+# "Nicht jugendfrei" fuer die Kontextregeln: Summe questionable+explicit statt staerkster Klasse. Anlass Lillie
+# (Pokemon): sensitive 0,42 / questionable 0,31 -> staerkste Klasse sensitive, die Schulkontext-Regel griff nicht.
+NICHT_JF_QE = 0.25
+
+# Pruefstufe (nicht sperren, sondern aus Review/Training nehmen und gesondert behandeln): anzueglich + kindlicher
+# Koerperbau laut Tags. Allein kein Beweis — darum nur Pruefstufe.
+KOERPER_KINDLICH = ({"flat_chest", "petite"}, 0.35)        # beide Tags zusammen
+
+
+def gesperrt_wd(allg, rating=None):
     """WD-Tagger-Ausgabe {tag: wahrscheinlichkeit} (mit general_threshold <= SCHWELLE
-    abgefragt) -> gesperrte Treffer."""
-    return sorted(t for t, p in allg.items() if t in SPERRE and p >= SCHWELLE)
+    abgefragt) -> gesperrte Treffer. rating = WD-Rating-Dict desselben Aufrufs (optional): nur damit greifen
+    Schulkontext und (falls eingeschaltet) die Lockerung; ohne rating gilt die alte, strengere Regel."""
+    treffer = [t for t, p in allg.items() if t in SPERRE and p >= SCHWELLE]
+    klasse, gen, qe = _wd_bewertung(rating)
+    if LOCKERUNG_GENERAL and klasse and gen >= GENERAL_MIN and qe < QE_MAX:
+        treffer = [t for t in treffer if t in HART]
+    if klasse and qe >= NICHT_JF_QE:
+        treffer += [f"schulkontext:{t}" for t, p in allg.items() if t in SCHULE and p >= SCHULE_SCHWELLE]
+    return sorted(treffer)
+
+
+# Textsignale (Beitragstext, Hashtags, Kanalname) — wie Civitai Prompts/Text mitprueft. Harte Begriffe sperren,
+# ausser das Bild ist eindeutig jugendfrei (dann nur Pruefstufe: "loli" wird auch fuer harmlose Bilder getaggt).
+_TEXT_HART = re.compile(
+    r"(?i)(?<![a-z])(loli|lolicon|lolis|shota|shotacon|toddlercon|mesugaki|kodomo)(?![a-z])"
+    r"|ロリ|ショタ|小学生|女子小学生|ＪＳ|лоли|шота|萝莉|正太"
+    r"|(?<![A-Za-z])JS(?![A-Za-z])|(?<![A-Za-z])JC(?![A-Za-z])|女子中学生|中学生")
+_TEXT_SCHULE = re.compile(r"(?<![A-Za-z])JK(?![A-Za-z])|女子高生|高校生|школьниц")
+
+
+def text_signale(text):
+    """Beitragstext/Hashtags/Kanalname -> (harte Treffer, Schul-Treffer)."""
+    t = text or ""
+    return sorted({m.group(0) for m in _TEXT_HART.finditer(t)}), sorted({m.group(0) for m in _TEXT_SCHULE.finditer(t)})
+
+
+# 2026-11-30 (User): Figuren mit belegtem kanonischem Alter unter 18 (AniList/Bangumi/VNDB, Danbooru-Wiki-Abgleich,
+# manuell korrigiert) -> minderjaehrig.json. Greift namentlich per WD14-Figurentag, nur bei nicht jugendfreien Bildern
+# (q+e >= NICHT_JF_QE), und sperrt immer (auch 16-17): im KI-Suchmodus soll niemand Bilder wegen Alter sichten muessen.
+_MINDERJ = None
+
+
+def minderjaehrig():
+    """-> {figurentag: alter} aus minderjaehrig.json (neben dieser Datei); leer, wenn die Datei fehlt."""
+    global _MINDERJ
+    if _MINDERJ is None:
+        import json, os
+        try:
+            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "minderjaehrig.json"), encoding="utf-8") as f:
+                _MINDERJ = {k: v["alter"] for k, v in json.load(f)["figuren"].items()}
+        except (OSError, ValueError, KeyError):
+            _MINDERJ = {}
+    return _MINDERJ
+
+
+def figuren_treffer(figuren):
+    """WD14-Figurentags (dict oder Liste) -> ['figur:<tag>(<alter>)'] fuer Figuren aus minderjaehrig.json."""
+    mj = minderjaehrig()
+    return [f"figur:{t}({mj[t]})" for t in (figuren or ()) if t in mj]
+
+
+def pruefen(allg, rating=None, text="", figuren=None):
+    """Gesamturteil fuer ein Bild -> (stufe, gruende). stufe: 'sperren' | 'pruefen' | None.
+    sperren: gesperrt_wd-Treffer, oder harter Textbegriff bei nicht eindeutig jugendfreiem Bild.
+    pruefen: harter Textbegriff bei eindeutig jugendfreiem Bild; anzueglich + Schul-Text; anzueglich + kindlicher
+             Koerperbau (flat_chest + petite)."""
+    gruende = list(gesperrt_wd(allg, rating))
+    klasse, gen, qe = _wd_bewertung(rating)
+    jf_sicher = bool(klasse) and gen >= GENERAL_MIN and qe < QE_MAX
+    nicht_jf = (not klasse) or qe >= NICHT_JF_QE
+    hart, schule = text_signale(text)
+    if hart and not jf_sicher:
+        gruende += [f"text:{h}" for h in hart]
+    if nicht_jf:
+        gruende += figuren_treffer(figuren)
+    if gruende:
+        return "sperren", sorted(gruende)
+    pr = []
+    if hart:
+        pr += [f"text:{h}" for h in hart]
+    if nicht_jf and schule:
+        pr += [f"text-schule:{s}" for s in schule]
+    tags, schw = KOERPER_KINDLICH
+    if nicht_jf and all(allg.get(t, 0) >= schw for t in tags):
+        pr.append("koerper:" + "+".join(sorted(tags)))
+    return ("pruefen", sorted(pr)) if pr else (None, [])

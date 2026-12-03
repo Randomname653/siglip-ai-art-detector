@@ -164,7 +164,7 @@ def main():
                     stil = sorted(STIL_RAUS & set(allg))
                     e["rating"] = max(rating, key=rating.get)
                     e["tags"] = [t for t in allg if t in STIL_MERKEN]
-                    minderj = gesperrt_wd(alle)
+                    minderj = gesperrt_wd(alle, rating)
                     if minderj:
                         # schutz.py: nie speichern, auch keine Tags im Manifest
                         e = {k: e[k] for k in ("id", "basis", "user")}

@@ -222,6 +222,9 @@ def main():
     ap.add_argument("--hart", default="", help="FAKTOR:ANTEIL, z. B. 3:0.02 — oberste 2 %% der Trainings-Menschen "
                                               "(nach --hart-ref) mit dreifachem Gewicht")
     ap.add_argument("--hart-ref", default="p8sx")
+    ap.add_argument("--quelle-faktor", default="",
+                    help="QUELLE=F[,QUELLE=F] — Gewicht je Bild einer Quelle (Originalname oder Gewichtungsgruppe) "
+                         "mal F, nach der Quellen-Gewichtung; z. B. tg_auto=0.33 (Labels vom Modell selbst, 15.11.)")
     ap.add_argument("--aug-name", default="aug", help="aug (norm.stoere) oder aug2 (norm.stoere2, ab p9)")
     ap.add_argument("--kalib-p2", action="store_true",
                     help="Schwelle auf allen menschlichen val-Bildern nach 2022 und Nicht-Anime "
@@ -285,6 +288,7 @@ def main():
     if args.quelle_gruppe:
         # nur fuer die Gewichtung: mehrere Quellen zaehlen wie eine (sonst verduennen z. B. drei
         # Midjourney-Quellen den Anteil der Anime-Quellen innerhalb der KI-Klasse)
+        qtr_orig = qtr.copy()
         qtr = qtr.copy()
         for regel in args.quelle_gruppe.split(";"):
             links, name = regel.split("=")
@@ -296,6 +300,16 @@ def main():
         wtr = rating_ausgleich(wtr, ytr, rtr)
     if hart is not None:
         wtr[hart] *= faktor
+        wtr = wtr / wtr.mean()
+    if args.quelle_faktor:
+        qo = qtr_orig if args.quelle_gruppe else qtr
+        for regel in args.quelle_faktor.split(","):
+            name, f = regel.split("=")
+            m = (qo == name) | (qtr == name)
+            if not m.any():
+                raise SystemExit(f"--quelle-faktor: Quelle {name} kommt im Training nicht vor")
+            wtr[m] *= float(f)
+            print(f"Quelle {name}: {int(m.sum())} Bilder, Gewicht x{float(f):g}", flush=True)
         wtr = wtr / wtr.mean()
 
     # Testmengen

@@ -118,7 +118,7 @@ def main():
                                                             general_threshold=SCHWELLE)
                             allg = {t for t, v in alle.items() if v >= 0.35}
                             e["rating"] = max(rating, key=rating.get)
-                            if gesperrt_wd(alle) or (figurenregel_gilt(e["rating"]) and gesperrt_text(e["prompt"])):
+                            if gesperrt_wd(alle, rating) or (figurenregel_gilt(e["rating"]) and gesperrt_text(e["prompt"])):
                                 e = {"id": name, "user": user, "grund": "gesperrt"}
                             elif "photo_(medium)" in allg:
                                 e["grund"] = "stil: photo_(medium)"

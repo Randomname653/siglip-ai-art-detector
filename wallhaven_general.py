@@ -73,7 +73,7 @@ def main():
                     allg = {t for t, v in alle.items() if v >= 0.35}
                     e["rating"] = max(rating, key=rating.get)
                     e["tags"] = sorted(allg & (STIL_MERKEN | {"realistic", "3d", "no_humans", "scenery"}))
-                    if gesperrt_wd(alle):
+                    if gesperrt_wd(alle, rating):
                         e = {"name": name, "grund": "gesperrt"}
                     elif "photo_(medium)" in allg:
                         e["grund"] = "stil: photo_(medium)"

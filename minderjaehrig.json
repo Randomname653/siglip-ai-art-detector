@@ -1,0 +1,577 @@
+{
+ "stand": "2026-11-30",
+ "regel": "nur WD14-Figurentag auf nicht jugendfreien Bildern (q+e>=0.25)",
+ "figuren": {
+  "akali": {
+   "alter": 17,
+   "serie": "league_of_legends",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "akemi_homura": {
+   "alter": 14,
+   "serie": "mahou_shoujo_madoka_magica",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "ako_(blue_archive)": {
+   "alter": 17,
+   "serie": "blue_archive",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "anchovy_(girls_und_panzer)": {
+   "alter": 17,
+   "serie": "girls_und_panzer",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "artoria_pendragon_(fate)": {
+   "alter": 15,
+   "serie": "fate_(series)",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "asui_tsuyu": {
+   "alter": 15,
+   "serie": "boku_no_hero_academia",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "asuna_(blue_archive)": {
+   "alter": 17,
+   "serie": "blue_archive",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "asuna_(bunny)_(blue_archive)": {
+   "alter": 17,
+   "serie": "blue_archive",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "ayanami_rei": {
+   "alter": 14,
+   "serie": "neon_genesis_evangelion",
+   "quelle": "AniList/Bangumi/VNDB + Danbooru-Wiki"
+  },
+  "ayane_(doa)": {
+   "alter": 16,
+   "serie": "dead_or_alive",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "ayase_eli": {
+   "alter": 17,
+   "serie": "love_live!",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "denji_(chainsaw_man)": {
+   "alter": 16,
+   "serie": "chainsaw_man",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "eila_ilmatar_juutilainen": {
+   "alter": 15,
+   "serie": "world_witches_series",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "erica_hartmann": {
+   "alter": 16,
+   "serie": "world_witches_series",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "fujiwara_chika": {
+   "alter": 17,
+   "serie": "kaguya-sama_wa_kokurasetai_~tensai-tachi_no_renai_zunousen~",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "gokou_ruri": {
+   "alter": 15,
+   "serie": "ore_no_imouto_ga_konna_ni_kawaii_wake_ga_nai",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "gotoh_hitori": {
+   "alter": 16,
+   "serie": "bocchi_the_rock!",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "gumi": {
+   "alter": 15,
+   "serie": "vocaloid",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "hachikuji_mayoi": {
+   "alter": 11,
+   "serie": "monogatari_(series)",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "hadou_nejire": {
+   "alter": 17,
+   "serie": "boku_no_hero_academia",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "haruno_sakura": {
+   "alter": 12,
+   "serie": "naruto_(series)",
+   "quelle": "AniList/Bangumi/VNDB",
+   "hinweis": "kanonisch auch erwachsen (Boruto-Ära)"
+  },
+  "hasegawa_kobato": {
+   "alter": 13,
+   "serie": "boku_wa_tomodachi_ga_sukunai",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "hatsune_miku": {
+   "alter": 16,
+   "serie": "vocaloid",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "higuchi_madoka": {
+   "alter": 17,
+   "serie": "idolmaster",
+   "quelle": "AniList/Bangumi/VNDB + Danbooru-Wiki"
+  },
+  "hina_(blue_archive)": {
+   "alter": 15,
+   "serie": "blue_archive",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "hiro_(darling_in_the_franxx)": {
+   "alter": 13,
+   "serie": "darling_in_the_franxx",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "hoshii_miki": {
+   "alter": 14,
+   "serie": "idolmaster",
+   "quelle": "AniList/Bangumi/VNDB + Danbooru-Wiki"
+  },
+  "hoshino_aquamarine": {
+   "alter": 16,
+   "serie": "oshi_no_ko",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "hoshino_ruby": {
+   "alter": 16,
+   "serie": "oshi_no_ko",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "houshou_marine": {
+   "alter": 17,
+   "serie": "hololive",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "hyuuga_hinata": {
+   "alter": 13,
+   "serie": "naruto_(series)",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "ichikawa_hinana": {
+   "alter": 15,
+   "serie": "idolmaster",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "ikari_shinji": {
+   "alter": 14,
+   "serie": "neon_genesis_evangelion",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "ilulu_(maidragon)": {
+   "alter": 16,
+   "serie": "kobayashi-san_chi_no_maidragon",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "inoue_takina": {
+   "alter": 16,
+   "serie": "lycoris_recoil",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "isshiki_iroha": {
+   "alter": 15,
+   "serie": "yahari_ore_no_seishun_lovecome_wa_machigatteiru.",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "izumi_sagiri": {
+   "alter": 12,
+   "serie": "eromanga_sensei",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "jirou_kyouka": {
+   "alter": 15,
+   "serie": "boku_no_hero_academia",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "kamado_nezuko": {
+   "alter": 12,
+   "serie": "kimetsu_no_yaiba",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "kaname_madoka": {
+   "alter": 14,
+   "serie": "mahou_shoujo_madoka_magica",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "kanbaru_suruga": {
+   "alter": 17,
+   "serie": "monogatari_(series)",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "karyl_(princess_connect!)": {
+   "alter": 14,
+   "serie": "princess_connect!",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "karyl_(summer)_(princess_connect!)": {
+   "alter": 14,
+   "serie": "princess_connect!",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "kasaki_nozomi": {
+   "alter": 16,
+   "serie": "hibike!_euphonium",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "kashiwazaki_sena": {
+   "alter": 17,
+   "serie": "boku_wa_tomodachi_ga_sukunai",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "kasumigaoka_utaha": {
+   "alter": 17,
+   "serie": "saenai_heroine_no_sodatekata",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "katou_megumi": {
+   "alter": 16,
+   "serie": "saenai_heroine_no_sodatekata",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "kazano_hiori": {
+   "alter": 15,
+   "serie": "idolmaster",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "kazusa_(blue_archive)": {
+   "alter": 15,
+   "serie": "blue_archive",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "kinomoto_sakura": {
+   "alter": 10,
+   "serie": "cardcaptor_sakura",
+   "quelle": "AniList/Bangumi/VNDB + Danbooru-Wiki"
+  },
+  "kisaki_(blue_archive)": {
+   "alter": 17,
+   "serie": "blue_archive",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "kitagawa_marin": {
+   "alter": 15,
+   "serie": "sono_bisque_doll_wa_koi_wo_suru",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "koharu_(blue_archive)": {
+   "alter": 15,
+   "serie": "blue_archive",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "kohinata_miku": {
+   "alter": 16,
+   "serie": "senki_zesshou_symphogear",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "kousaka_kirino": {
+   "alter": 14,
+   "serie": "ore_no_imouto_ga_konna_ni_kawaii_wake_ga_nai",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "lala_satalin_deviluke": {
+   "alter": 16,
+   "serie": "to_love-ru",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "leafa": {
+   "alter": 15,
+   "serie": "(unbekannt)",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "mario": {
+   "alter": 17,
+   "serie": "mario_(series)",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "matoi_ryuuko": {
+   "alter": 17,
+   "serie": "kill_la_kill",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "megumin": {
+   "alter": 13,
+   "serie": "kono_subarashii_sekai_ni_shukufuku_wo!",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "mikasa_ackerman": {
+   "alter": 15,
+   "serie": "shingeki_no_kyojin",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "miyu_(blue_archive)": {
+   "alter": 15,
+   "serie": "blue_archive",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "mutsuki_(blue_archive)": {
+   "alter": 16,
+   "serie": "blue_archive",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "nagatoro_hayase": {
+   "alter": 15,
+   "serie": "ijiranaide_nagatoro-san",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "nakano_azusa": {
+   "alter": 15,
+   "serie": "k-on!",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "natsuiro_matsuri": {
+   "alter": 16,
+   "serie": "hololive",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "nekomata_okayu": {
+   "alter": 16,
+   "serie": "hololive",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "nishikigi_chisato": {
+   "alter": 17,
+   "serie": "lycoris_recoil",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "noa_(blue_archive)": {
+   "alter": 16,
+   "serie": "blue_archive",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "nonomi_(blue_archive)": {
+   "alter": 16,
+   "serie": "blue_archive",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "nonomi_(swimsuit)_(blue_archive)": {
+   "alter": 16,
+   "serie": "blue_archive",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "noumi_kudryavka": {
+   "alter": 15,
+   "serie": "little_busters!",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "ram_(re:zero)": {
+   "alter": 17,
+   "serie": "re:zero_kara_hajimeru_isekai_seikatsu",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "rem_(re:zero)": {
+   "alter": 17,
+   "serie": "re:zero_kara_hajimeru_isekai_seikatsu",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "rio_(blue_archive)": {
+   "alter": 17,
+   "serie": "blue_archive",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "saber_(fate)": {
+   "alter": 15,
+   "serie": "fate_(series)",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "sailor_moon": {
+   "alter": 14,
+   "serie": "bishoujo_senshi_sailor_moon",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "sakurauchi_riko": {
+   "alter": 16,
+   "serie": "love_live!",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "sanya_v._litvyak": {
+   "alter": 14,
+   "serie": "world_witches_series",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "satonaka_chie": {
+   "alter": 16,
+   "serie": "persona",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "satou_kazuma": {
+   "alter": 17,
+   "serie": "kono_subarashii_sekai_ni_shukufuku_wo!",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "sawamura_spencer_eriri": {
+   "alter": 16,
+   "serie": "saenai_heroine_no_sodatekata",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "serika_(blue_archive)": {
+   "alter": 15,
+   "serie": "blue_archive",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "shimamura_uzuki": {
+   "alter": 17,
+   "serie": "idolmaster",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "shirasaka_koume": {
+   "alter": 13,
+   "serie": "idolmaster",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "shirogane_naoto": {
+   "alter": 15,
+   "serie": "persona",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "sinon": {
+   "alter": 16,
+   "serie": "sword_art_online",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "sonoda_chiyoko": {
+   "alter": 17,
+   "serie": "idolmaster",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "souryuu_asuka_langley": {
+   "alter": 14,
+   "serie": "neon_genesis_evangelion",
+   "quelle": "AniList/Bangumi/VNDB + Danbooru-Wiki"
+  },
+  "spider-man": {
+   "alter": 15,
+   "serie": "marvel",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "suzumiya_haruhi": {
+   "alter": 16,
+   "serie": "suzumiya_haruhi_no_yuuutsu",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "tachibana_hibiki_(symphogear)": {
+   "alter": 15,
+   "serie": "senki_zesshou_symphogear",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "takamaki_anne": {
+   "alter": 16,
+   "serie": "persona",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "takamiya_rion": {
+   "alter": 17,
+   "serie": "nijisanji",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "takarada_rikka": {
+   "alter": 15,
+   "serie": "gridman_universe",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "taokaka": {
+   "alter": 14,
+   "serie": "blazblue",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "toga_himiko": {
+   "alter": 16,
+   "serie": "boku_no_hero_academia",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "tohru_(maidragon)": {
+   "alter": 16,
+   "serie": "kobayashi-san_chi_no_maidragon",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "toki_(blue_archive)": {
+   "alter": 16,
+   "serie": "blue_archive",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "tokisaki_kurumi": {
+   "alter": 17,
+   "serie": "date_a_live",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "tokoro_megumi": {
+   "alter": 16,
+   "serie": "idolmaster",
+   "quelle": "AniList/Bangumi/VNDB + Danbooru-Wiki"
+  },
+  "tokoyami_towa": {
+   "alter": 17,
+   "serie": "hololive",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "toujou_nozomi": {
+   "alter": 17,
+   "serie": "love_live!",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "tsukino_usagi": {
+   "alter": 14,
+   "serie": "bishoujo_senshi_sailor_moon",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "uraraka_ochako": {
+   "alter": 15,
+   "serie": "boku_no_hero_academia",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "winry_rockbell": {
+   "alter": 15,
+   "serie": "fullmetal_alchemist",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "yamada_elf": {
+   "alter": 14,
+   "serie": "eromanga_sensei",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "yaoyorozu_momo": {
+   "alter": 15,
+   "serie": "boku_no_hero_academia",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "yazawa_nico": {
+   "alter": 17,
+   "serie": "love_live!",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "yoroizuka_mizore": {
+   "alter": 16,
+   "serie": "hibike!_euphonium",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "yuffie_kisaragi": {
+   "alter": 16,
+   "serie": "final_fantasy",
+   "quelle": "AniList/Bangumi/VNDB (manuell korrigiert 9-15 -> 16)"
+  },
+  "yuigahama_yui": {
+   "alter": 16,
+   "serie": "yahari_ore_no_seishun_lovecome_wa_machigatteiru.",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "yukinoshita_yukino": {
+   "alter": 16,
+   "serie": "yahari_ore_no_seishun_lovecome_wa_machigatteiru.",
+   "quelle": "AniList/Bangumi/VNDB"
+  },
+  "yuuka_(blue_archive)": {
+   "alter": 16,
+   "serie": "blue_archive",
+   "quelle": "AniList/Bangumi/VNDB"
+  }
+ }
+}

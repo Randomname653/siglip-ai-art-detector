@@ -88,7 +88,7 @@ def main():
                 return p, False
             if figurenregel_gilt(p["rating"]) and gesperrt_text(p["text"]):
                 return p, False           # Figur/Serie, im Original minderjaehrig, Bild nicht jugendfrei
-            return p, not gesperrt_wd(alle)
+            return p, not gesperrt_wd(alle, rating)
         except Exception:
             return p, False
     with ThreadPoolExecutor(6) as ex:

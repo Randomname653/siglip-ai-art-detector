@@ -24,8 +24,8 @@ def main():
 
     def pruefe(e):
         try:
-            _, alle, _ = get_wd14_tags(e["datei"], model_name="EVA02_Large", general_threshold=SCHWELLE)
-            return e["id"], bool(gesperrt_wd(alle))
+            wd_rating, alle, _ = get_wd14_tags(e["datei"], model_name="EVA02_Large", general_threshold=SCHWELLE)
+            return e["id"], bool(gesperrt_wd(alle, wd_rating))
         except Exception:
             return e["id"], False
 

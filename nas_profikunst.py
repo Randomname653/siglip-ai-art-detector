@@ -91,7 +91,7 @@ def main():
                             rating, alle, ch = get_wd14_tags(bild, model_name="EVA02_Large",
                                                              general_threshold=SCHWELLE, character_threshold=0.75)
                             e["rating"] = max(rating, key=rating.get)
-                            if gesperrt_wd(alle) or (figurenregel_gilt(e["rating"])
+                            if gesperrt_wd(alle, rating) or (figurenregel_gilt(e["rating"])
                                                      and gesperrt_text(" ".join(ch).replace("_", " ") + " " + rel)):
                                 e = {"quelle": name, "gruppe": e["gruppe"], "grund": "gesperrt"}
                             else:

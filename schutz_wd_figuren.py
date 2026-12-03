@@ -56,20 +56,20 @@ def main():
             try:
                 r, g, ch = get_wd14_tags(pfad(zeilen[i]), model_name="EVA02_Large",
                                          general_threshold=SCHWELLE, character_threshold=FIGUR_SCHWELLE)
-                return i, max(r, key=r.get), g, ch
+                return i, max(r, key=r.get), g, ch, r
             except Exception:
-                return i, None, {}, {}
+                return i, None, {}, {}, {}
 
         gesperrt = []
         with ThreadPoolExecutor(4) as ex:
-            for i, rating, g, ch in ex.map(eins, pruef):
+            for i, rating, g, ch, r in ex.map(eins, pruef):
                 e = zeilen[i]
                 if rating is None:
                     continue
                 if not e.get("rating"):
                     e["rating"] = rating
                 treffer = gesperrt_text(" ".join(ch).replace("_", " ")) if figurenregel_gilt(rating) else []
-                if gesperrt_wd(g):
+                if gesperrt_wd(g, r):
                     treffer = treffer + ["tag"]
                 if treffer:
                     protokoll.write(json.dumps({"quelle": name, "rating": rating, "treffer": treffer,

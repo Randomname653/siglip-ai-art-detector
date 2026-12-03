@@ -37,8 +37,8 @@ def main():
 
     def pruefe(z):
         try:
-            _, alle, _ = get_wd14_tags(z["foto"], model_name="EVA02_Large", general_threshold=SCHWELLE)
-            return z, not gesperrt_wd(alle)
+            wd_rating, alle, _ = get_wd14_tags(z["foto"], model_name="EVA02_Large", general_threshold=SCHWELLE)
+            return z, not gesperrt_wd(alle, wd_rating)
         except Exception:
             return z, False
     with ThreadPoolExecutor(6) as ex:

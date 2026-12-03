@@ -51,6 +51,14 @@ QUELLEN_P5 = {"midjourney_v6_scrape": f"{DATASETS}/midjourney_v6_scrape/manifest
 # Phase 6 (Fehlalarm-Recherche 29.09.): menschliche Trainingsbilder durch Generator-VAEs (vae_rekon.py) -> KI.
 # Split vom menschlichen Quellbild geerbt, damit Original und Rekonstruktion nie ueber Splits verteilt sind.
 QUELLEN_P6 = {"vae_rekon": f"{DATASETS}/vae_rekon/manifest.jsonl"}
+# Phase 7 (14.11.): Telegram-Band-Bilder mit Danbooru-Beleg (bandquellen.py) — Menschen, die p8sx fuer KI hielt,
+# und belegte KI. Split je Danbooru-Kuenstler steht im Manifest; KI-Seite eigene Quelle fuer die Gewichtung.
+QUELLEN_P7 = {"bandquellen": f"{DATASETS}/bandquellen/manifest.jsonl"}
+# Phase 8 (15.11.): P7 + eigene Telegram-KI als Gegengewicht (tg_labels.py): echte Review-Klicks und eine
+# Stichprobe der Auto-Quarantaene (Label vom Modell -> im Training schwaecher gewichtet). Split je Kanal.
+QUELLEN_P8 = {"bandquellen": f"{DATASETS}/bandquellen/manifest.jsonl",
+              "tg_klicks": f"{DATASETS}/tg_klicks/manifest.jsonl",
+              "tg_auto": f"{DATASETS}/tg_auto/manifest.jsonl"}
 
 
 def split_von(quelle, user):
@@ -102,6 +110,18 @@ def zeilen_lesen(quellen=None):
                                    split=split_von(q, e.get("user")), grp=f"{q}:{e.get('user')}", src=e["datei"],
                                    quelle=q, hoch=False, nsfw=e.get("rating"), tags=e.get("tags", [])))
                 continue
+            if q in ("tg_klicks", "tg_auto"):
+                qn = "tg_auto" if q == "tg_auto" else ("tg_klick_mensch" if e["label"] == 0 else "tg_klick_ki")
+                zeilen.append(dict(wh_id="", model="mensch" if e["label"] == 0 else qn, label=e["label"],
+                                   split=e["split"], grp=f"tg:{e['kanal']}", src=e["datei"], quelle=qn,
+                                   hoch=False, nsfw=e.get("rating"), tags=[]))
+                continue
+            if q == "bandquellen":
+                zeilen.append(dict(wh_id="", model="mensch" if e["label"] == 0 else "ki_band", label=e["label"],
+                                   split=e["split"], grp=f"bandquellen:{e['artist']}", src=e["datei"],
+                                   quelle="bandquellen" if e["label"] == 0 else "bandquellen_ki", hoch=False,
+                                   nsfw=e.get("rating"), tags=[], art=e.get("art"), score_p8sx=e.get("score")))
+                continue
             if q == "vae_rekon":
                 zeilen.append(dict(wh_id="", model=f"VAE {e['vae']}", label=1, split=e["split"], grp=e["grp"],
                                    src=e["datei"], quelle=q, hoch=False, nsfw=e.get("rating"), tags=[],
@@ -134,12 +154,14 @@ def main():
     ap.add_argument("--p4", action="store_true", help="Phase-4-Quellen Midjourney Felix + Niji p1atdev")
     ap.add_argument("--p5", action="store_true", help="Phase-5-Quelle Midjourney-v6-Stichprobe")
     ap.add_argument("--p6", action="store_true", help="Phase-6-Quelle VAE-Rekonstruktionen menschlicher Bilder")
+    ap.add_argument("--p7", action="store_true", help="Phase-7-Quelle Band-Bilder mit Danbooru-Beleg")
+    ap.add_argument("--p8", action="store_true", help="Phase 8: P7 + Telegram-Klicks + Auto-Quarantaene-Stichprobe")
     ap.add_argument("--ohne", default="", help="Packs (mit Komma), deren Bilder schon gepackt sind — "
                                                "fuer kleine Aufstockungs-Packs")
     args = ap.parse_args()
 
     auswahl = (QUELLEN_MENSCH if args.mensch else QUELLEN_P2 if args.p2 else QUELLEN_P3 if args.p3
-               else QUELLEN_P4 if args.p4 else QUELLEN_P5 if args.p5 else QUELLEN_P6 if args.p6 else QUELLEN)
+               else QUELLEN_P4 if args.p4 else QUELLEN_P5 if args.p5 else QUELLEN_P6 if args.p6 else QUELLEN_P7 if args.p7 else QUELLEN_P8 if args.p8 else QUELLEN)
     zeilen = zeilen_lesen(auswahl)
     if args.ohne:
         schon = set()

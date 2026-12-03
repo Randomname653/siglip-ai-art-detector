@@ -38,6 +38,8 @@ image ──normalize──▶ SigLIP 2 so400m (frozen) ──▶ mean patch tok
   weighted equally); detectors are compared at the same false-positive rate or by AUC.
 
 What went wrong along the way and how it was caught: [docs/FINDINGS.md](docs/FINDINGS.md).
+The research round on the images the head is unsure about (native crops, band head, LoRA, img2img pilot):
+[docs/BAND.md](docs/BAND.md).
 
 ## Quick start
 

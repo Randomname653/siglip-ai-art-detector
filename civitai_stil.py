@@ -60,7 +60,7 @@ def main():
             else:
                 rating, alle, _ = get_wd14_tags(im, model_name="EVA02_Large", general_threshold=SCHWELLE)
                 allg = {t for t, v in alle.items() if v >= 0.35}
-                if gesperrt_wd(alle):
+                if gesperrt_wd(alle, rating):
                     e = {"id": q["id"], "basis": q.get("basis"), "user": q.get("user"), "grund": "gesperrt"}
                 elif "photo_(medium)" in allg:
                     e["grund"] = "stil: photo_(medium)"

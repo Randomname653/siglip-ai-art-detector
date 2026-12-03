@@ -83,8 +83,8 @@ def main():
                 if e["real"] >= REAL_MIN:
                     e["grund"] = "foto"
                 else:
-                    _, alle, _ = get_wd14_tags(im, model_name="EVA02_Large", general_threshold=SCHWELLE)
-                    if gesperrt_wd(alle):
+                    wd_rating, alle, _ = get_wd14_tags(im, model_name="EVA02_Large", general_threshold=SCHWELLE)
+                    if gesperrt_wd(alle, wd_rating):
                         e = {"id": p["id"], "user": p.get("uploader_id"), "grund": "gesperrt"}
                     else:
                         allg = {t for t, v in alle.items() if v >= 0.35}

@@ -93,6 +93,10 @@ No threshold reaches zero false positives: at score 0.9999, 0.07 % of 55,497 hum
 91 % of channel AI images are above it. The production pipeline therefore auto-quarantines only above 0.9999
 (reversible, files are moved, never deleted) and sends everything between the 1 % threshold and 0.9999 to review.
 
+The images p8sx is *unsure* about on a real Telegram collection (the 0.5–0.9999 band) got their own research round
+in November/December 2026 — native-resolution crops, a DINOv2/DINOv3 band head, LoRA fine-tuning, content-matched
+pairs and an img2img pilot: [BAND.md](BAND.md).
+
 ## Chasing the last false positives
 
 - **Measure on the real target first.** On 17,569 provably human posts of a real Telegram collection (posted before
